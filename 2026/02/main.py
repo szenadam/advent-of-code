@@ -25,27 +25,28 @@ def main():
 
 def calc_new_program(program: str):
     """ Calculate the new program """
-    order_str = "roygbv"
+
+    prev_steps = {"r": "v", "o": "r", "y": "o", "g": "y", "b": "g", "v": "b"}
     counter = Counter(program)
     new_program = ""
-    current_step = 0 # starting point always "r"
+    current_step = "r" # starting point always "r"
+    
     while len(program) != len(new_program):
-        if order_str[current_step] in counter and counter[order_str[current_step]] != 0:
-            new_program += order_str[current_step]
-            counter[order_str[current_step]] -= 1
+        if counter[current_step] != 0:
+            new_program += current_step
+            counter[current_step] -= 1
         else:
-            if current_step == 0:
-                current_step = 5
-            else:
-                current_step = current_step - 1
+            current_step = prev_steps[current_step]
+    
     return new_program
 
 def calc_step_sum(program: str) -> int:
     """ Calculate program """
+    
     order = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
-
     step_sum = 0
     current_step = 0
+    
     for step in program:
         next_step = order.get(step)
         if current_step < next_step:
@@ -55,6 +56,7 @@ def calc_step_sum(program: str) -> int:
         else:
             step_sum += 6
         current_step = next_step
+    
     return step_sum
 
 
