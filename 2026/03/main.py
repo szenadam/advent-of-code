@@ -73,7 +73,63 @@ def main():
 #####
 #####
 """
-
+    sample_input_11 = """
+.#...
+....#
+.....
+#....
+...#.
+"""
+    sample_input_12 = """
+..#..
+.....
+#...#
+.....
+..#..
+"""
+    sample_input_13 = """
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+"""
+    sample_input_14 = """
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+"""
+    sample_input_15 = """
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+"""
+    sample_input_16 = """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"""
+    sample_input_17 = """
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+"""
     assert count_squares(convert_to_matrix(sample_input_1)) == 1
     assert count_squares(convert_to_matrix(sample_input_2)) == 1
     assert count_squares(convert_to_matrix(sample_input_3)) == 1
@@ -84,6 +140,13 @@ def main():
     assert count_squares(convert_to_matrix(sample_input_8)) == 2
     assert count_squares(convert_to_matrix(sample_input_9)) == 5
     assert count_squares(convert_to_matrix(sample_input_10)) == 30
+    assert count_all_squares(convert_to_matrix(sample_input_11)) == 1
+    assert count_all_squares(convert_to_matrix(sample_input_12)) == 1
+    assert count_all_squares(convert_to_matrix(sample_input_13)) == 1
+    assert count_all_squares(convert_to_matrix(sample_input_14)) == 6
+    assert count_all_squares(convert_to_matrix(sample_input_15)) == 6
+    assert count_all_squares(convert_to_matrix(sample_input_16)) == 5
+    assert count_all_squares(convert_to_matrix(sample_input_17)) == 196
 
     with open("input.txt", "r") as f:
         lines = f.read()
@@ -93,8 +156,37 @@ def main():
 
     # Step 2: Go from left to right, check the first tree, go to the right until the end of the line and whenever a tree is found check the same distance for the bottom left and bottom right points.
     square_count = count_squares(matrix)
-    print(square_count) 
+    print(square_count)
+    all_square_count = count_all_squares(matrix)
+    print(all_square_count)
     return 0
+
+def count_all_squares(matrix: List[List[str]]):
+    """ Count all squares, including rotated ones. """
+    square_count = 0
+
+    # Go thtough the whole matrix and collect all the trees coordinates
+    tree_coords = []
+    for row in range(len(matrix)):
+        for col in range(len(matrix[row])):
+            if matrix[row][col] == "#":
+                tree_coords.append((row, col))
+
+    # Go through the tree coordinates list and check each if it has matching corners
+    for i in range(len(tree_coords)):
+        for j in range(i + 1):
+            if tree_coords[i] == tree_coords[j]:
+                continue
+
+            current_coord = tree_coords[i]
+            next_coord = tree_coords[j]
+            move_a, move_b = (next_coord[0] - current_coord[0], next_coord[1] - current_coord[1])
+            bottom_right_corner = (next_coord[0] + move_b, next_coord[1] - move_a)  
+            bottom_left_corner =  (bottom_right_corner[0] - move_a, bottom_right_corner[1] - move_b)
+            if bottom_right_corner in tree_coords and bottom_left_corner in tree_coords:
+                square_count += 1
+    
+    return square_count // 2
 
 def count_squares(matrix: List[List[str]]):
     """ Count squares in a matrix. """
