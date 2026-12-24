@@ -23,7 +23,15 @@ def main():
     total = get_total_length(lines)
     print(total)
 
+    total_for_big_barcode = get_total_of_big_barcode(lines)
+    print(total_for_big_barcode)
+
     return 0
+
+def get_total_of_big_barcode(barcodes: List[str]) -> int:
+    barcode = "".join(barcodes)
+    return shortest_working_instruction_length(barcode)
+
 
 def get_total_length(barcodes: List[str]) -> int:
     """ Get total number of instructions length from input barcodes. """
