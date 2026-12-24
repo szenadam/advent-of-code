@@ -172,6 +172,9 @@ def count_all_squares(matrix: List[List[str]]):
             if matrix[row][col] == "#":
                 tree_coords.append((row, col))
 
+    # create a set for quick and dirty optimization
+    tree_coords_set = set(tree_coords)
+    
     # Go through the tree coordinates list and check each if it has matching corners
     for i in range(len(tree_coords)):
         for j in range(i + 1):
@@ -183,7 +186,7 @@ def count_all_squares(matrix: List[List[str]]):
             move_a, move_b = (next_coord[0] - current_coord[0], next_coord[1] - current_coord[1])
             bottom_right_corner = (next_coord[0] + move_b, next_coord[1] - move_a)  
             bottom_left_corner =  (bottom_right_corner[0] - move_a, bottom_right_corner[1] - move_b)
-            if bottom_right_corner in tree_coords and bottom_left_corner in tree_coords:
+            if bottom_right_corner in tree_coords_set and bottom_left_corner in tree_coords_set:
                 square_count += 1
     
     return square_count // 2
