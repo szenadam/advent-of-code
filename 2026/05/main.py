@@ -5,12 +5,31 @@ def main():
 
     with open("input.txt", "r") as f:
         instructions = f.readline().split(" ")
-    result = get_all_numbers(instructions)
+    result = get_all_three_step_numbers(instructions)
+    total_result = get_all_four_step_numbers(instructions)
     print(sum(result))
+    print(sum(total_result))
+
     return 0
 
+def get_all_four_step_numbers(instructions: List[str]) -> set[int]:
+    seen_so_far = {"0"}
+    still_to_try = {"0"}
+    while len(still_to_try) != 0:
+        i = still_to_try.pop()
+        for j in instructions:
+            result = run_instruction(i, j)
+            if len(result) > 4:
+                result = i
+            if result not in seen_so_far:
+                seen_so_far.add(result)
+                still_to_try.add(result)
+    return {int(i) for i in seen_so_far}
 
-def get_all_numbers(instructions: List[str]) -> set[int]:
+
+
+
+def get_all_three_step_numbers(instructions: List[str]) -> set[int]:
     """ Get all numbers that can be generated from instructions. """
     nums = set()
     initial_display_value = "0"
@@ -91,5 +110,6 @@ if __name__ == "__main__":
     assert convert_to_octal("173") == "255"
     assert backspace("23") == "2"
     sample_instructions = ["[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]"]
-    assert sum(get_all_numbers(sample_instructions)) == 4268
+    assert sum(get_all_three_step_numbers(sample_instructions)) == 4268
+    assert sum(get_all_four_step_numbers(sample_instructions)) == 35332647
     main()
