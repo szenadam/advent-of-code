@@ -37,7 +37,7 @@ def get_middle_point(connections: List[str]):
         nodes_to_remove = []
     return grid
 
-def build_grid(connections: List[str]):
+def build_grid(connections: List[str]) -> defaultdict[set]:
     grid = defaultdict(set)
     for connection in connections:
         node_id, values = connection.split("-")
@@ -47,7 +47,7 @@ def build_grid(connections: List[str]):
     return grid
 
 
-def place_lights(grid):
+def place_lights(grid: defaultdict[set]) -> dict[set, tuple[int, int]]:
     size = isqrt(len(grid))
     corner = next(node for node in grid if len(grid[node]) == 2)
     positions = {corner: (0, 0)}

@@ -13,6 +13,11 @@ This repository holds the user's solutions to the [Advent of Code](https://adven
 - Don't edit solution files to solve or fix a puzzle unless explicitly asked.
 - "Help me", "I'm stuck" or "why doesn't this work?" is a request for a hint, not for the solution. If the user asks for the solution to one part, give only that part.
 
+## Response style
+
+- Keep output extremely succinct and brief, unless the user explicitly asks for more.
+- Focus on one problem at a time, never more than one. If there are several, raise only the most important one and leave the rest until it is resolved.
+
 ## Commands
 
 Solutions are plain Python 3 using only the standard library. There is no build step, linter or dependency file.
